@@ -203,6 +203,21 @@ public abstract class GenericSRIServiceImpl<DTO extends ComprobanteDTO, MODEL ex
     }
 
     @Override
+    public String getAuthorizedXML(String accessKey) {
+        List<DOMAIN> receipts = repository.findByAccessKeyAndIsDeleted(accessKey, false);
+        if (receipts == null || receipts.isEmpty()) {
+            throw new ResourceNotFoundException(
+                    String.format("No se pudo encontrar el comprobante con clave de acceso %s", accessKey));
+        }
+        DOMAIN domainObject = receipts.get(0);
+        // Si existe el XML autorizado (no nulo y no vacío), lo devuelve; de lo contrario, retorna el XML inicial.
+        if (domainObject.getXmlAuthorization() != null && !domainObject.getXmlAuthorization().trim().isEmpty()) {
+            return domainObject.getXmlAuthorization();
+        }
+        return domainObject.getXmlContent();
+    }
+
+    @Override
     public byte[] getPDF(String accessKey) throws ResourceNotFoundException, VeronicaException {
         List<DOMAIN> receipts = repository.findByAccessKeyAndIsDeleted(accessKey, false);
         if (receipts == null || receipts.isEmpty()) {
