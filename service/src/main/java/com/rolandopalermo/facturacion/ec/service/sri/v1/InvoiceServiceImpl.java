@@ -7,7 +7,6 @@ import com.rolandopalermo.facturacion.ec.dto.v1.invoice.FacturaDTO;
 import com.rolandopalermo.facturacion.ec.modelo.factura.Factura;
 import org.springframework.stereotype.Service;
 
-import static org.exolab.castor.dsml.ImportEventListener.CREATED;
 
 @Service("invoiceServiceImpl")
 public class InvoiceServiceImpl extends GenericSRIServiceImpl<FacturaDTO, Factura, Invoice> {
@@ -22,7 +21,7 @@ public class InvoiceServiceImpl extends GenericSRIServiceImpl<FacturaDTO, Factur
         invoice.setCustomerId(factura.getInfoFactura().getIdentificacionComprador());
         invoice.setIssueDate(DateUtils.getFechaFromStringddMMyyyy(factura.getInfoFactura().getFechaEmision()));
         invoice.setInvoiceNumber(factura.getInfoTributaria().getSecuencial());
-        invoice.setInternalStatusId(CREATED);
+        invoice.setInternalStatusId(org.springframework.http.HttpStatus.CREATED.value());
         return invoice;
     }
 

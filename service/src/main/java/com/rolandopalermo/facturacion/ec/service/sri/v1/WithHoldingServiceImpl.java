@@ -7,7 +7,6 @@ import com.rolandopalermo.facturacion.ec.dto.v1.withholding.RetencionDTO;
 import com.rolandopalermo.facturacion.ec.modelo.retencion.ComprobanteRetencion;
 import org.springframework.stereotype.Service;
 
-import static org.exolab.castor.dsml.ImportEventListener.CREATED;
 
 @Service("withHoldingServiceImpl")
 public class WithHoldingServiceImpl extends GenericSRIServiceImpl<RetencionDTO, ComprobanteRetencion, Withholding> {
@@ -21,7 +20,7 @@ public class WithHoldingServiceImpl extends GenericSRIServiceImpl<RetencionDTO, 
         withHolding.setSupplierId(comprobanteRetencion.getInfoTributaria().getRuc());
         withHolding.setCustomerId(comprobanteRetencion.getInfoCompRetencion().getIdentificacionSujetoRetenido());
         withHolding.setIssueDate(DateUtils.getFechaFromStringddMMyyyy(comprobanteRetencion.getInfoCompRetencion().getFechaEmision()));
-        withHolding.setInternalStatusId(CREATED);
+        withHolding.setInternalStatusId(org.springframework.http.HttpStatus.CREATED.value());
         return withHolding;
     }
 
