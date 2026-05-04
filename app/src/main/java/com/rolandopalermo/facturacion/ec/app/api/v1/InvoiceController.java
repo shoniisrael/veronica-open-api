@@ -56,4 +56,9 @@ public class InvoiceController extends GenericSRIController<FacturaDTO, Factura,
         return super.getXML(claveAcceso);
     }
 
+    @ApiOperation(value = "Retorna la representación XML autorizada de una factura electrónica")
+    public ResponseEntity<Object> getAuthorizedXML(
+            @Valid @ApiParam(value = "Clave de acceso del comprobante electrónico", required = true) @PathVariable("claveAcceso") String claveAcceso) {
+        return super.getAuthorizedXML(claveAcceso);
+    }
 }

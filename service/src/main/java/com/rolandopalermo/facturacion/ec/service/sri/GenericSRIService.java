@@ -22,6 +22,8 @@ public interface GenericSRIService<DTO extends ComprobanteDTO, MODEL extends Com
 
     String getXML(String accessKey);
 
+    String getAuthorizedXML(String accessKey);
+
     byte[] getPDF(String accessKey) throws ResourceNotFoundException, VeronicaException;
 
     ListaComprobantesDTO findAllBySupplierId(String supplierId);

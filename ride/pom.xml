@@ -33,15 +33,36 @@
 		<dependency>
 			<groupId>net.sf.jasperreports</groupId>
 			<artifactId>jasperreports</artifactId>
-			<version>6.4.0</version>
+			<version>6.20.6</version>
+		</dependency>
+		<dependency>
+			<groupId>net.sf.jasperreports</groupId>
+			<artifactId>jasperreports-fonts</artifactId>
+			<version>6.20.6</version>
 		</dependency>
 
 		<!-- Modules -->
 		<dependency>
 			<groupId>com.rolandopalermo.facturacion.ec</groupId>
 			<artifactId>persistence</artifactId>
-			<version>1.0.0</version>
+			<version>${project.parent.version}</version>
 		</dependency>
 		<!-- Modules -->
 	</dependencies>
+        <repositories>
+                <repository>
+                        <id>jaspersoft-third-party</id>
+                        <url>https://jaspersoft.jfrog.io/jaspersoft/third-party-ce-artifacts/</url>
+                </repository>
+                <repository>
+                        <id>jr-ce-snapshots</id>
+                        <name>JasperReports CE Snapshots</name>
+                        <url>https://jaspersoft.jfrog.io/jaspersoft/jr-ce-snapshots</url>
+                </repository>
+                <repository>
+                        <id>jr-ce-releases</id>
+                        <name>JasperReports CE Releases</name>
+                        <url>https://jaspersoft.jfrog.io/jaspersoft/jr-ce-releases</url>
+                </repository>
+        </repositories>
 </project>
