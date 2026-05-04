@@ -67,4 +67,11 @@ public class GenericSRIController<DTO extends ComprobanteDTO, MODEL extends Comp
         return (new ResponseEntity<Object>(service.getXML(claveAcceso), headers, HttpStatus.OK));
     }
 
+    @GetMapping(value = "{claveAcceso}/archivos/xml-autorizado", produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+    public ResponseEntity<Object> getAuthorizedXML(@Valid @PathVariable("claveAcceso") String claveAcceso) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.add(HttpHeaders.CONTENT_TYPE, "application/xml; charset=UTF-8");
+        return new ResponseEntity<Object>(service.getAuthorizedXML(claveAcceso), headers, HttpStatus.OK);
+    }
+
 }

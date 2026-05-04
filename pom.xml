@@ -23,6 +23,17 @@
         <filter.src>${basedir}</filter.src>
     </properties>
 
+    <!-- Agrega el bloque dependencyManagement para forzar la versión del driver PostgreSQL -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.postgresql</groupId>
+                <artifactId>postgresql</artifactId>
+                <version>42.5.4</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <modules>
         <module>app</module>
         <module>service</module>
@@ -35,6 +46,12 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.hibernate</groupId>
+                    <artifactId>hibernate-validator</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -66,13 +83,13 @@
             <artifactId>lombok</artifactId>
         </dependency>
 
-        <!-- Veronica dependencies -->
+        <!-- Veronica Dependencies -->
         <dependency>
             <groupId>com.rolandopalermo.facturacion.ec</groupId>
-            <artifactId>veronica-common</artifactId>
-            <version>1.0.0</version>
+            <artifactId>veronica-dto-model-mapper</artifactId>
+            <version>1.0.5</version>
         </dependency>
-        <!-- Veronica dependencies -->
+        <!-- Veronica Dependencies -->
 
         <!--Validations-->
         <dependency>
