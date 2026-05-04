@@ -21,18 +21,11 @@
         <org.hibernate.validator.version>6.0.7.Final</org.hibernate.validator.version>
         <javax.validation.version>2.0.0.Final</javax.validation.version>
         <filter.src>${basedir}</filter.src>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <lombok.version>1.18.32</lombok.version>
+        <maven.compiler.plugin.version>3.11.0</maven.compiler.plugin.version>
     </properties>
-
-    <!-- Agrega el bloque dependencyManagement para forzar la versión del driver PostgreSQL -->
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>org.postgresql</groupId>
-                <artifactId>postgresql</artifactId>
-                <version>42.5.4</version>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
 
     <modules>
         <module>app</module>
@@ -46,12 +39,6 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.hibernate</groupId>
-                    <artifactId>hibernate-validator</artifactId>
-                </exclusion>
-            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -81,15 +68,16 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
         </dependency>
 
-        <!-- Veronica Dependencies -->
+        <!-- Veronica dependencies -->
         <dependency>
             <groupId>com.rolandopalermo.facturacion.ec</groupId>
-            <artifactId>veronica-dto-model-mapper</artifactId>
-            <version>1.0.5</version>
+            <artifactId>veronica-common</artifactId>
+            <version>1.0.0</version>
         </dependency>
-        <!-- Veronica Dependencies -->
+        <!-- Veronica dependencies -->
 
         <!--Validations-->
         <dependency>
@@ -125,6 +113,20 @@
                 <directory>src/main/resources</directory>
             </resource>
         </resources>
+        <pluginManagement>
+          <plugins>
+            <plugin>
+              <groupId>org.apache.maven.plugins</groupId>
+              <artifactId>maven-compiler-plugin</artifactId>
+              <version>${maven.compiler.plugin.version}</version>
+              <configuration>
+                <source>${maven.compiler.source}</source>
+                <target>${maven.compiler.target}</target>
+                <encoding>UTF-8</encoding>
+              </configuration>
+            </plugin>
+          </plugins>
+        </pluginManagement>
     </build>
 
 </project>

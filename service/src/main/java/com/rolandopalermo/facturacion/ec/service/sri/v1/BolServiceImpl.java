@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.stream.Collectors;
 
-import static org.exolab.castor.dsml.ImportEventListener.CREATED;
 
 @Service("bolServiceImpl")
 public class BolServiceImpl extends GenericSRIServiceImpl<GuiaRemisionDTO, GuiaRemision, Bol> {
@@ -26,7 +25,7 @@ public class BolServiceImpl extends GenericSRIServiceImpl<GuiaRemisionDTO, GuiaR
         bol.setRegistrationNumber(guia.getInfoGuiaRemision().getPlaca());
         bol.setIssueDate(DateUtils.getFechaFromStringddMMyyyy(guia.getInfoGuiaRemision().getFechaIniTransporte()));
         bol.setBolNumber(guia.getInfoTributaria().getSecuencial());
-        bol.setInternalStatusId(CREATED);
+        bol.setInternalStatusId(org.springframework.http.HttpStatus.CREATED.value());
         bol.setConsignees(guia.getDestinatario()
                 .stream()
                 .map(destinatario -> {

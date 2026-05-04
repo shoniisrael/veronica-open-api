@@ -1,68 +1,54 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
 
-	<parent>
-		<groupId>com.rolandopalermo.facturacion.ec</groupId>
-		<artifactId>veronica-open-api</artifactId>
-		<version>1.0.0</version>
-	</parent>
+    <parent>
+        <groupId>com.rolandopalermo.facturacion.ec</groupId>
+        <artifactId>veronica-open-api</artifactId>
+        <version>1.0.0</version>
+    </parent>
 
-	<artifactId>ride</artifactId>
+    <artifactId>ride</artifactId>
 
-	<properties>
-		<filter.src>${basedir}/..</filter.src>
-	</properties>
+    <properties>
+        <filter.src>${basedir}/..</filter.src>
+    </properties>
 
-	<dependencies>
-		<dependency>
-			<groupId>org.apache.xmlgraphics</groupId>
-			<artifactId>batik-bridge</artifactId>
-			<version>1.10</version>
-		</dependency>
-		<dependency>
-			<groupId>net.sf.barcode4j</groupId>
-			<artifactId>barcode4j</artifactId>
-			<version>2.1</version>
-		</dependency>
-		<dependency>
-			<groupId>xalan</groupId>
-			<artifactId>xalan</artifactId>
-			<version>2.7.2</version>
-		</dependency>
-		<dependency>
-			<groupId>net.sf.jasperreports</groupId>
-			<artifactId>jasperreports</artifactId>
-			<version>6.20.6</version>
-		</dependency>
-		<dependency>
-			<groupId>net.sf.jasperreports</groupId>
-			<artifactId>jasperreports-fonts</artifactId>
-			<version>6.20.6</version>
-		</dependency>
+    <dependencies>
+        <!-- Reporting -->
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports</artifactId>
+            <version>6.20.6</version>
+        </dependency>
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports-fonts</artifactId>
+            <version>6.20.6</version>
+        </dependency>
 
-		<!-- Modules -->
-		<dependency>
-			<groupId>com.rolandopalermo.facturacion.ec</groupId>
-			<artifactId>persistence</artifactId>
-			<version>${project.parent.version}</version>
-		</dependency>
-		<!-- Modules -->
-	</dependencies>
-        <repositories>
-                <repository>
-                        <id>jaspersoft-third-party</id>
-                        <url>https://jaspersoft.jfrog.io/jaspersoft/third-party-ce-artifacts/</url>
-                </repository>
-                <repository>
-                        <id>jr-ce-snapshots</id>
-                        <name>JasperReports CE Snapshots</name>
-                        <url>https://jaspersoft.jfrog.io/jaspersoft/jr-ce-snapshots</url>
-                </repository>
-                <repository>
-                        <id>jr-ce-releases</id>
-                        <name>JasperReports CE Releases</name>
-                        <url>https://jaspersoft.jfrog.io/jaspersoft/jr-ce-releases</url>
-                </repository>
-        </repositories>
+        <!-- Modules -->
+        <dependency>
+            <groupId>com.rolandopalermo.facturacion.ec</groupId>
+            <artifactId>persistence</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
+    </dependencies>
+
+    <repositories>
+        <repository>
+            <id>jaspersoft-third-party</id>
+            <url>https://jaspersoft.jfrog.io/jaspersoft/third-party-ce-artifacts/</url>
+        </repository>
+        <repository>
+            <id>jr-ce-snapshots</id>
+            <name>JasperReports CE Snapshots</name>
+            <url>https://jaspersoft.jfrog.io/jaspersoft/jr-ce-snapshots</url>
+        </repository>
+        <repository>
+            <id>jr-ce-releases</id>
+            <name>JasperReports CE Releases</name>
+            <url>https://jaspersoft.jfrog.io/jaspersoft/jr-ce-releases</url>
+        </repository>
+    </repositories>
 </project>

@@ -7,7 +7,6 @@ import com.rolandopalermo.facturacion.ec.dto.v1.dm.NotaDebitoDTO;
 import com.rolandopalermo.facturacion.ec.modelo.notadebito.NotaDebito;
 import org.springframework.stereotype.Service;
 
-import static org.exolab.castor.dsml.ImportEventListener.CREATED;
 
 @Service("debitMemoServiceImpl")
 public class DebitMemoServiceImpl extends GenericSRIServiceImpl<NotaDebitoDTO, NotaDebito, DebitMemo> {
@@ -22,7 +21,7 @@ public class DebitMemoServiceImpl extends GenericSRIServiceImpl<NotaDebitoDTO, N
         creditMemo.setCustomerId(notaDebito.getInfoNotaDebito().getIdentificacionComprador());
         creditMemo.setIssueDate(DateUtils.getFechaFromStringddMMyyyy(notaDebito.getInfoNotaDebito().getFechaEmision()));
         creditMemo.setDebitMemoNumber(notaDebito.getInfoTributaria().getSecuencial());
-        creditMemo.setInternalStatusId(CREATED);
+        creditMemo.setInternalStatusId(org.springframework.http.HttpStatus.CREATED.value());
         return creditMemo;
     }
 
