@@ -25,7 +25,7 @@ public class BolServiceImpl extends GenericSRIServiceImpl<GuiaRemisionDTO, GuiaR
         bol.setRegistrationNumber(guia.getInfoGuiaRemision().getPlaca());
         bol.setIssueDate(DateUtils.getFechaFromStringddMMyyyy(guia.getInfoGuiaRemision().getFechaIniTransporte()));
         bol.setBolNumber(guia.getInfoTributaria().getSecuencial());
-        bol.setInternalStatusId(CREATED);
+        bol.setInternalStatusId(1);
         bol.setConsignees(guia.getDestinatario()
                 .stream()
                 .map(destinatario -> {

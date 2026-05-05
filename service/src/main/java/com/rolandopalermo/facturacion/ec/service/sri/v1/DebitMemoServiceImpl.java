@@ -21,7 +21,7 @@ public class DebitMemoServiceImpl extends GenericSRIServiceImpl<NotaDebitoDTO, N
         creditMemo.setCustomerId(notaDebito.getInfoNotaDebito().getIdentificacionComprador());
         creditMemo.setIssueDate(DateUtils.getFechaFromStringddMMyyyy(notaDebito.getInfoNotaDebito().getFechaEmision()));
         creditMemo.setDebitMemoNumber(notaDebito.getInfoTributaria().getSecuencial());
-        creditMemo.setInternalStatusId(CREATED);
+        creditMemo.setInternalStatusId(1);
         return creditMemo;
     }
 

@@ -20,7 +20,7 @@ public class WithHoldingServiceImpl extends GenericSRIServiceImpl<ComprobanteRet
         withHolding.setSupplierId(comprobanteRetencion.getInfoTributaria().getRuc());
         withHolding.setCustomerId(comprobanteRetencion.getInfoCompRetencion().getIdentificacionSujetoRetenido());
         withHolding.setIssueDate(DateUtils.getFechaFromStringddMMyyyy(comprobanteRetencion.getInfoCompRetencion().getFechaEmision()));
-        withHolding.setInternalStatusId(CREATED);
+        withHolding.setInternalStatusId(1);
         return withHolding;
     }
 

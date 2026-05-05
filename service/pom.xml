@@ -15,6 +15,33 @@
     </properties>
 
     <dependencies>
+        <!-- Veronica dependencies -->
+        <dependency>
+            <groupId>com.rolandopalermo.facturacion.ec</groupId>
+            <artifactId>veronica-soap</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.rolandopalermo.facturacion.ec</groupId>
+            <artifactId>veronica-dto</artifactId>
+            <version>1.0.5</version>
+        </dependency>
+        <dependency>
+            <groupId>com.rolandopalermo.facturacion.ec</groupId>
+            <artifactId>veronica-dto-model-mapper</artifactId>
+            <version>1.0.5</version>
+        </dependency>
+        <dependency>
+            <groupId>com.rolandopalermo.facturacion.ec</groupId>
+            <artifactId>veronica-model</artifactId>
+            <version>1.0.3</version>
+        </dependency>
+        <dependency>
+            <groupId>com.rolandopalermo.facturacion.ec</groupId>
+            <artifactId>veronica-jaxb</artifactId>
+            <version>1.0.3</version>
+        </dependency>
+        <!-- Veronica dependencies -->
         <!-- Modules -->
         <dependency>
             <groupId>com.rolandopalermo.facturacion.ec</groupId>
@@ -113,7 +140,6 @@
             <version>1.0.4</version>
         </dependency>
         <!-- Digital signature -->
-        <!-- ⭐️ Añade esta dependencia de Castor ⭐️ -->
         <dependency>
             <groupId>org.codehaus.castor</groupId>
             <artifactId>castor-xml</artifactId>

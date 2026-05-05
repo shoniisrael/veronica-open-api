@@ -7,7 +7,6 @@ import com.rolandopalermo.facturacion.ec.dto.v1.pc.LiquidacionCompraDTO;
 import com.rolandopalermo.facturacion.ec.modelo.liquidacion.LiquidacionCompra;
 import org.springframework.stereotype.Service;
 
-import static org.exolab.castor.dsml.ImportEventListener.CREATED;
 
 @Service("purchaseClearanceServiceImpl")
 public class PurchaseClearanceServiceImpl extends GenericSRIServiceImpl<LiquidacionCompraDTO, LiquidacionCompra, PurchaseClearance> {
@@ -22,7 +21,7 @@ public class PurchaseClearanceServiceImpl extends GenericSRIServiceImpl<Liquidac
         purchaseClearance.setCustomerId(liquidacionCompra.getInfoLiquidacionCompra().getIdentificacionProveedor());
         purchaseClearance.setIssueDate(DateUtils.getFechaFromStringddMMyyyy(liquidacionCompra.getInfoLiquidacionCompra().getFechaEmision()));
         purchaseClearance.setPurchaseClearanceNumber(liquidacionCompra.getInfoTributaria().getSecuencial());
-        purchaseClearance.setInternalStatusId(CREATED);
+        purchaseClearance.setInternalStatusId(1);
         return purchaseClearance;
     }
 

@@ -21,7 +21,7 @@ public class CreditMemoServiceImpl extends GenericSRIServiceImpl<NotaCreditoDTO,
         creditMemo.setCustomerId(notaCredito.getInfoNotaCredito().getIdentificacionComprador());
         creditMemo.setIssueDate(DateUtils.getFechaFromStringddMMyyyy(notaCredito.getInfoNotaCredito().getFechaEmision()));
         creditMemo.setCreditMemoNumber(notaCredito.getInfoTributaria().getSecuencial());
-        creditMemo.setInternalStatusId(CREATED);
+        creditMemo.setInternalStatusId(1);
         return creditMemo;
     }
 
